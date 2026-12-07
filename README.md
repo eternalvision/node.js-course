@@ -4,7 +4,7 @@
 
 Основной стек:
 
-- Node.js 24 LTS;
+- Node.js 26 LTS;
 - ECMAScript Modules;
 - Express 5;
 - PostgreSQL и MongoDB;
@@ -16,20 +16,18 @@
 
 ## Как устроен курс
 
-Каждый урок находится в отдельной ветке. Внутри ветки:
+Каждый урок находится в отдельной ветке. В ветке лежат:
 
-- теория без привязки к устаревшим версиям библиотек;
-- небольшой запускаемый пример;
-- практические задания;
-- вопросы для самопроверки;
-- домашняя работа;
-- ссылки на официальную документацию.
+- `README.md` - текст урока: шаги или рецепты, объяснение, справка по API с версиями, вопросы для самопроверки, домашняя работа и ссылки на официальную документацию;
+- `examples/` - запускаемый пример урока в конечном состоянии: `package.json`, `.env.example` с именами переменных среды и файлы кода;
+- `.nvmrc` - версия Node.js для примеров (`26`);
+- `.gitignore` - только если примеру он нужен.
 
-Ветки не являются последовательными состояниями одного приложения. Каждая ветка — самостоятельный учебный материал, который можно открыть и изучить отдельно.
+Других файлов в ветке нет. Каждая ветка - самостоятельный учебный материал со своим полным примером: её `examples/` запускается без других веток, даже когда пример продолжается от урока к уроку.
 
 ## Быстрый старт
 
-Понадобятся Git и Node.js 24.
+Понадобятся Git и Node.js 26 (версия в `.nvmrc` каждой ветки).
 
 ```bash
 git clone https://github.com/eternalvision/node.js-course.git
@@ -38,9 +36,9 @@ git branch --all
 git switch <имя-ветки>
 ```
 
-Материал, команды и примеры кода находятся непосредственно в README выбранной ветки. Отдельного каталога с демонстрациями нет: пример размещён рядом с объяснением, к которому он относится.
+Текст и команды урока находятся в `README.md` выбранной ветки, запускаемый код - в каталоге `examples/` той же ветки.
 
-Для практики с PostgreSQL, MongoDB, SMTP и внешними API потребуются соответствующие сервисы и переменные среды.
+Для практики с PostgreSQL, MongoDB и SMTP потребуются соответствующие сервисы и переменные среды.
 
 ## Программа
 
@@ -48,61 +46,61 @@ git switch <имя-ветки>
 
 | Урок | Содержание |
 | --- | --- |
-| [1. Введение в Node.js](https://github.com/eternalvision/node.js-course/tree/1.Введение-в-Node.js) | Runtime, V8, libuv, event loop, ESM и область применения Node.js |
-| [2.1. CLI и npm](https://github.com/eternalvision/node.js-course/tree/2.1.Взаимодействие-с-средой-Node.js.-Менеджер-пакетов-npm) | package.json, lock-файлы, npm scripts, переменные среды и CLI |
-| [2.2. Асинхронность и события](https://github.com/eternalvision/node.js-course/tree/2.2.Блокирующие-и-неблокирующие-вызовы.-Работа-с-событиями.-Класс-EventEmitter) | Promise, async/await, AbortSignal, EventEmitter и Worker Threads |
-| [2.3. Возможности Node.js 24](https://github.com/eternalvision/node.js-course/tree/2.3.Современные-возможности-Node.js-24) | Type stripping, Permission Model, node:sqlite и встроенные Web API |
+| [1. Введение в Node.js](https://github.com/eternalvision/node.js-course/tree/1.Введение-в-Node.js) | Среда выполнения, V8, цикл событий, модули CommonJS и ES, установка, отладка в VS Code и первый сервер |
+| [2.1. CLI и npm](https://github.com/eternalvision/node.js-course/tree/2.1.Взаимодействие-с-средой-Node.js.-Менеджер-пакетов-npm) | REPL, команды npm, свой модуль, CRUD по JSON-файлу на util.parseArgs(), --env-file и node --run |
+| [2.2. Асинхронность и события](https://github.com/eternalvision/node.js-course/tree/2.2.Блокирующие-и-неблокирующие-вызовы.-Работа-с-событиями.-Класс-EventEmitter) | Блокирующие и неблокирующие вызовы, колбэки, EventEmitter, events.once(), отмена через AbortSignal и журнал событий |
+| [2.3. Возможности Node.js 26](https://github.com/eternalvision/node.js-course/tree/2.3.Современные-возможности-Node.js-24) | Рецепты: удаление типов, Permission Model, node:sqlite и встроенные Web API; у каждого API статус и версия |
 
 ### 2. Данные и ввод-вывод
 
 | Урок | Содержание |
 | --- | --- |
-| [3.1. Buffer и потоки](https://github.com/eternalvision/node.js-course/tree/3.1.Использование-буферов,-потоков) | Buffer, Node Streams, Web Streams, pipeline и backpressure |
-| [3.2. Файлы и глобальные API](https://github.com/eternalvision/node.js-course/tree/3.2.Файлы.Глобальные-объекты) | fs/promises, path, URL, fetch, Web Crypto и безопасная работа с файлами |
+| [3.1. Buffer и потоки](https://github.com/eternalvision/node.js-course/tree/3.1.Использование-буферов,-потоков) | Buffer, четыре вида потоков, pipeline из node:stream/promises, обратное давление, большой файл и gzip |
+| [3.2. Файлы и глобальные API](https://github.com/eternalvision/node.js-course/tree/3.2.Файлы.Глобальные-объекты) | node:fs/promises, fs.glob(), fsPromises.cp(), fs.rm(), таймеры, console, process и глобальные fetch, crypto, structuredClone и Temporal |
 
 ### 3. HTTP и тестирование
 
 | Урок | Содержание |
 | --- | --- |
-| [4.1. HTTP-сервер](https://github.com/eternalvision/node.js-course/tree/4.1.Основы-веб-модуля.Создание-веб-сервера) | node:http, маршрутизация, body, статусы, таймауты и graceful shutdown |
-| [4.2. HTTP-клиент](https://github.com/eternalvision/node.js-course/tree/4.2.Создание-веб-клиента.Углубление-в-архитектуру) | fetch, отмена, retry, idempotency и интеграция внешних API |
-| [4.3. Тестирование и диагностика](https://github.com/eternalvision/node.js-course/tree/4.3.Тестирование-диагностика-и-качество) | node:test, mocking, coverage, inspector и diagnostic reports |
+| [4.1. HTTP-сервер](https://github.com/eternalvision/node.js-course/tree/4.1.Основы-веб-модуля.Создание-веб-сервера) | Сервер заметок на node:http: маршруты, тело запроса, коды состояния и остановка без обрыва запросов |
+| [4.2. HTTP-клиент](https://github.com/eternalvision/node.js-course/tree/4.2.Создание-веб-клиента.Углубление-в-архитектуру) | Клиент на fetch для локального сервера заметок: тайм-аут через AbortSignal.timeout(), ошибки, клиент, сервер и слои |
+| [4.3. Тестирование и диагностика](https://github.com/eternalvision/node.js-course/tree/4.3.Тестирование-диагностика-и-качество) | Тесты сервера заметок на node:test: снимки, таймеры, покрытие (экспериментально) и диагностика |
 
 ### 4. Базы данных
 
 | Урок | Содержание |
 | --- | --- |
-| [5.1. PostgreSQL](https://github.com/eternalvision/node.js-course/tree/5.1.Введение-в-базы-данных.Практика-с-PostgreSQL) | Реляционная модель, ограничения, CRUD и параметризованные запросы |
-| [5.2. Продвинутый SQL](https://github.com/eternalvision/node.js-course/tree/5.2.Расширенные-SQL-запросы.Многотабличные-базы-данных) | JOIN, индексы, транзакции, isolation и EXPLAIN ANALYZE |
-| [5.3. MongoDB](https://github.com/eternalvision/node.js-course/tree/5.3.MongoDB-и-Нормализация) | Документная модель, embedding, references, Mongoose и индексы |
+| [5.1. PostgreSQL](https://github.com/eternalvision/node.js-course/tree/5.1.Введение-в-базы-данных.Практика-с-PostgreSQL) | Модели БД, DDL, DML и DCL, установка PostgreSQL, таблицы, CRUD через pg и параметризованные запросы |
+| [5.2. Продвинутый SQL](https://github.com/eternalvision/node.js-course/tree/5.2.Расширенные-SQL-запросы.Многотабличные-базы-данных) | UNION, JOIN, агрегаты, подзапросы, индексы, транзакции через pool.connect() и план запроса |
+| [5.3. MongoDB](https://github.com/eternalvision/node.js-course/tree/5.3.MongoDB-и-Нормализация) | Документы и коллекции, CRUD, нормальные формы 1-3, драйвер mongodb 7, Mongoose 9 и сервер MongoDB 8.0 |
 
 ### 5. Express 5
 
 | Урок | Содержание |
 | --- | --- |
-| [6.1. Основы Express](https://github.com/eternalvision/node.js-course/tree/6.1.Введение-в-Express-Framework) | Приложение, middleware pipeline, request, response и обработка ошибок |
-| [6.2. Маршрутизация](https://github.com/eternalvision/node.js-course/tree/6.2.Продвинутая-маршрутизация.Обработка-запросов-в-Express) | Router, params, query, body, валидация и async handlers |
-| [6.3. Представления и конфигурация](https://github.com/eternalvision/node.js-course/tree/6.3.Шаблонизаторы.Генерация-динамического-контента.Переменные-среды) | Шаблонизаторы, escaping, view models и переменные среды |
-| [6.4. Аутентификация](https://github.com/eternalvision/node.js-course/tree/6.4.Управление-сессиями-и-аутентификация) | Cookies, серверные сессии, пароли, JWT и refresh rotation |
-| [6.5. Доступ к данным](https://github.com/eternalvision/node.js-course/tree/6.5.Подключение-и-работа-с-базами-данных-в-Express) | Controller, service, repository, connection pool и транзакции |
-| [6.6. Безопасность](https://github.com/eternalvision/node.js-course/tree/6.6.Безопасность-в-Express-приложениях) | Helmet, CORS, CSRF, rate limiting, валидация и OWASP |
-| [6.7. Производительность](https://github.com/eternalvision/node.js-course/tree/6.7.Оптимизация-и-управление-производительностью) | Профилирование, кэш, compression, логи, метрики и tracing |
-| [6.8. Production](https://github.com/eternalvision/node.js-course/tree/6.8.Развертывание.Масштабирование-Express-приложений.Документирование-через-Swagger) | OpenAPI, health checks, Docker, reverse proxy и масштабирование |
+| [6.1. Основы Express](https://github.com/eternalvision/node.js-course/tree/6.1.Введение-в-Express-Framework) | Express 5.3: первый сервер, middleware, маршруты, Router и обработка ошибок |
+| [6.2. Маршрутизация](https://github.com/eternalvision/node.js-course/tree/6.2.Продвинутая-маршрутизация.Обработка-запросов-в-Express) | Синтаксис путей Express 5, req.params, req.query, express.json() и тело запроса |
+| [6.3. Представления и конфигурация](https://github.com/eternalvision/node.js-course/tree/6.3.Шаблонизаторы.Генерация-динамического-контента.Переменные-среды) | express-handlebars 10: переменные, условия, циклы, частичные шаблоны, экранирование и переменные среды через --env-file |
+| [6.4. Аутентификация](https://github.com/eternalvision/node.js-course/tree/6.4.Управление-сессиями-и-аутентификация) | express-session с хранилищем в MongoDB, JWT на jsonwebtoken и хеширование паролей через crypto.argon2() |
+| [6.5. Доступ к данным](https://github.com/eternalvision/node.js-course/tree/6.5.Подключение-и-работа-с-базами-данных-в-Express) | Mongoose 9: подключение, схемы и модели, проверка входных данных через Joi 18 и CRUD |
+| [6.6. Безопасность](https://github.com/eternalvision/node.js-course/tree/6.6.Безопасность-в-Express-приложениях) | Рецепты: проверка ввода, Helmet 8, ограничение частоты, защита от CSRF через Sec-Fetch-Site, хранение паролей и HTTPS локально |
+| [6.7. Производительность](https://github.com/eternalvision/node.js-course/tree/6.7.Оптимизация-и-управление-производительностью) | Рецепты: кеш ответов своей функцией middleware, Cache-Control и ETag, compression и запуск нескольких процессов; скорость - только с измерением |
+| [6.8. Production](https://github.com/eternalvision/node.js-course/tree/6.8.Развертывание.Масштабирование-Express-приложений.Документирование-через-Swagger) | OpenAPI 3.1 и swagger-ui-express, образ Docker на Node.js 26, остановка по SIGTERM и масштабирование |
 
 ### 6. Проектирование приложения
 
 | Урок | Содержание |
 | --- | --- |
-| [7.1. Архитектура](https://github.com/eternalvision/node.js-course/tree/7.1.Создание-приложения-и-организация-структуры) | Feature modules, composition root, dependency injection и тестируемые границы |
-| [7.2. Авторизация](https://github.com/eternalvision/node.js-course/tree/7.2.Реализация-системы-аутентификации-и-авторизации) | RBAC, object-level authorization, отзыв токенов и аудит |
-| [7.3. Развёртывание](https://github.com/eternalvision/node.js-course/tree/7.3.Развертывание-Node.js-приложения-на-Amazon-Elastic-Beanstalk) | AWS Elastic Beanstalk, IAM, health checks, rollout и rollback |
+| [7.1. Архитектура](https://github.com/eternalvision/node.js-course/tree/7.1.Создание-приложения-и-организация-структуры) | REST, методы HTTP, приложение project-manager на Express 5 и Mongoose 9: маршруты, обработчики и модели |
+| [7.2. Авторизация](https://github.com/eternalvision/node.js-course/tree/7.2.Реализация-системы-аутентификации-и-авторизации) | Регистрация, вход, middleware проверки токена, смена пароля и удаление аккаунта |
+| [7.3. Развёртывание](https://github.com/eternalvision/node.js-course/tree/7.3.Развертывание-Node.js-приложения-на-Amazon-Elastic-Beanstalk) | Платформа Node.js 26 на Amazon Linux 2023: аккаунт AWS и IAM, AWS CLI и EB CLI, eb init, create и deploy, журналы и удаление окружения |
 
 ### 7. Интеграции и real-time
 
 | Урок | Содержание |
 | --- | --- |
-| [8. Электронная почта](https://github.com/eternalvision/node.js-course/tree/8.Почта.SendGrid.Nodemailer) | Nodemailer, SMTP, очередь отправки, DKIM, DMARC и обработка bounce |
-| [9. WebSocket](https://github.com/eternalvision/node.js-course/tree/9.Сокеты.WebSockets.Socket.io.Создание-простого-чата) | WebSocket, Socket.IO, heartbeat, reconnect, rooms и масштабирование |
+| [8. Электронная почта](https://github.com/eternalvision/node.js-course/tree/8.Почта.SendGrid.Nodemailer) | Nodemailer 10: SMTP, шаблоны, вложения, проверка через перехватчик maildev и ошибки отправки |
+| [9. WebSocket](https://github.com/eternalvision/node.js-course/tree/9.Сокеты.WebSockets.Socket.io.Создание-простого-чата) | Сокеты, WebSocket и HTTP, чат на ws, чат на Socket.IO и проверка встроенным клиентом WebSocket |
 
 ## Принципы курса
 
@@ -115,7 +113,7 @@ git switch <имя-ветки>
 
 ## Основные источники
 
-- [Node.js 24 API](https://nodejs.org/docs/latest-v24.x/api/)
+- [Node.js 26 API](https://nodejs.org/docs/latest-v26.x/api/)
 - [Поддерживаемые версии Node.js](https://nodejs.org/en/about/previous-releases)
 - [Express 5 API](https://expressjs.com/en/5x/api.html)
 - [Express 5 migration guide](https://expressjs.com/en/guide/migrating-5.html)
